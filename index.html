@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daemora — By Reham</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link
+  rel="icon"
+  href="assets/logo.png"
+/>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <div class="app">
+    <div class="shell">
+      <div class="topbar">
+      <div class="brand">
+    <img
+            src="assets/logo.png"
+            alt="Daemora"
+            class="brand-logo"
+          />
+      </div>
+
+        <div class="privacy-pill">
+          <span class="privacy-dot"></span>
+          <div>
+            <div style="font-weight:700; color:var(--navy);">100% Local</div>
+            <div style="font-size:.82rem; color:var(--muted);">Your data stays on this device</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <section class="hero">
+          <div class="hero-head">
+            <div class="hero-title">
+              <div class="hero-tag">Quiet study companion • camera-based focus awareness</div>
+              <h2>Premium study desk, not a generic dashboard.</h2>
+              <p>
+                Daemora notices when you sit down, starts the session quietly, and gives you a clear read on focus, presence, and study flow.
+                The webcam stays local, the logic stays private, and the design stays calm.
+              </p>
+            </div>
+          </div>
+
+          <div class="workspace">
+            <div class="camera-card floaty">
+              <div class="camera-topline">
+                <div class="section-kicker">
+                  <span class="icon">📷</span>
+                  Study Workspace
+                </div>
+                <div class="status-chip">
+                  <span class="status-dot"></span>
+                  <span id="cameraStatusText">Camera inactive</span>
+                </div>
+              </div>
+
+              <div class="video-frame" id="videoShell">
+                <div class="overlay-pill">
+                  <span class="dot"></span>
+                  <span id="presenceLabel">Waiting for camera access</span>
+                </div>
+                
+                <div id="videoPlaceholder" class="video-placeholder">
+                  <div class="placeholder-inner">
+                    <div class="placeholder-art">✦</div>
+                    <h3>Open the camera to begin</h3>
+                    <p>
+                      Daemora uses the browser camera to detect presence and session flow locally. No upload, no cloud, no account.
+                    </p>
+                    <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                      <button class="btn primary" id="startCameraBtn">▶ Open Webcam</button>
+                      <button class="btn ghost" id="simulateBtn">◐ Demo Mode</button>
+                    </div>
+                  </div>
+                </div>
+
+                <video id="cameraVideo" playsinline muted style="display:none;"></video>
+                <canvas id="overlayCanvas" style="display:none;"></canvas>
+              </div>
+
+              <div class="camera-footer">
+                <div class="mini-card">
+                  <h4>Live camera view</h4>
+                  <p>The webcam feed appears here once permission is granted.</p>
+                </div>
+                <div class="mini-card">
+                  <h4>Privacy first</h4>
+                  <p>Processing happens in the browser. The frame never leaves your device.</p>
+                </div>
+              </div>
+            </div>
+
+            <aside class="controls">
+              <div class="control-card">
+                <h3><span class="icon">📘</span> Subject</h3>
+                <div class="field">
+                  <label for="subjectSelect">What are you studying?</label>
+                  <select id="subjectSelect">
+                    <option>Computer Science</option>
+                    <option>Mathematics</option>
+                    <option>Physics</option>
+                    <option>Chemistry</option>
+                    <option>Biology</option>
+                    <option>English</option>
+                    <option>History</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="control-card">
+                <h3><span class="icon">⏱</span> Study Session</h3>
+                <div class="metric-grid">
+                  <div class="metric">
+                    <small>Timer</small>
+                    <strong id="timerText">25:00</strong>
+                    <div class="progress"><span id="timerProgress"></span></div>
+                  </div>
+                  <div class="metric">
+                    <small>Focus Score</small>
+                    <strong id="focusText">--</strong>
+                    <div class="progress"><span id="focusProgress" style="width:0%"></span></div>
+                  </div>
+                </div>
+
+
+                <div id="directionLabel">
+                  Direction: Center
+                </div>
+                <div id="focusState">
+                  🟢 Focused
+                </div>
+                <div class="buttons">
+                  <button class="btn primary" id="startSessionBtn">▶ Start</button>
+                  <button class="btn gold" id="pauseSessionBtn">⏸ Pause</button>
+                  <button class="btn" id="endSessionBtn">■ End</button>
+                </div>
+              </div>
+
+              <div class="control-card">
+                <h3><span class="icon">🌿</span> Companion</h3>
+                <p id="companionText" style="margin:0; line-height:1.6; color:#324457;">
+                  Choose a subject, open the camera, and Daemora will quietly track your session.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <aside class="sidebar" style="padding:18px;">
+          <div class="reflection-card" style="margin-bottom:14px;">
+            <h3><span class="icon">📋</span> Session Replay</h3>
+            <div class="focus-log">
+              <div class="timeline" id="timelineList">
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div>
+                    <span>Ready state</span>
+                    <p>Start a session to see your study timeline appear here.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reflection-card" style="margin-bottom:14px;">
+            <h3><span class="icon">🪞</span> Reflection</h3>
+            <div class="field">
+              <label for="reflectionText">What went well? What should improve next time?</label>
+              <textarea id="reflectionText" placeholder="Write a short reflection after your session ends..." disabled></textarea>
+            </div>
+            <div class="buttons">
+              <button class="btn primary" id="saveReflectionBtn" disabled>Save Reflection</button>
+              <button class="btn" id="clearReflectionBtn" disabled>Clear</button>
+            </div>
+          </div>
+
+      <section class="report-card">
+
+            <div class="card-header">
+              <h3>Session Report</h3>
+            </div>
+
+          <div id="reportContent">
+          <div class="empty-report">
+            Complete a study session to generate a report.
+        </div>
+
+        </div>
+
+      </section>
+
+      <section class="replay-card">
+
+    <div class="card-header">
+        <h3>Today's Replay</h3>
+    </div>
+
+    <div id="replayContent">
+
+        <div class="empty-report">
+            Complete a study session to generate a replay.
+        </div>
+
+    </div>
+
+</section>
+
+
+        
+
+          <div class="note">
+            <h3><span class="icon">🔒</span> Privacy</h3>
+            <p>
+              Daemora runs locally in the browser. Webcam frames are processed on-device, not uploaded.
+              No login, no cloud sync, no account tracking.
+            </p>
+          </div>
+
+          <div class="note mobile-note" style="margin-top:14px;">
+            <h3><span class="icon">💡</span> Tip</h3>
+            <p>Find a quiet space, keep your notebook visible, and let Daemora handle the session flow.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="footerbar">
+        <div class="tip">Start with one reliable camera flow, then add posture and focus logic later.</div>
+        <div class="tip">Your data stays with you. Always.</div>
+      </div>
+    </div>
+  </div>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection"></script>
+  <script type="module" src="js/script.js"></script>
+</body>
+</html>
